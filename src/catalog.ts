@@ -1,0 +1,13 @@
+import {arcadeGames} from './arcadeCatalog';
+export type Game = {id:string; name:string; description:string; category:string; difficulty:string; controls:string; file:string; art:string; added:number};
+const tycoons: Game[] = [
+ {id:'viswereld',name:'Viswereld',description:'Gooi je hengel uit, vang bijzondere vissen en ontdek nieuwe visplekken over de hele wereld.',category:'Avontuur',difficulty:'Rustig',controls:'Kies je voer en visplek. Wacht op een beet en haal op wanneer de lijn in het groene vlak staat.',file:'/games/viswereld.html',art:'/art/viswereld.svg',added:30},
+ {id:'restaurant-tycoon',name:'Restaurant Tycoon',description:'Bouw jouw droomrestaurant, ontdek recepten, serveer gasten en breid uit met nieuwe keukens en tafels.',category:'Management',difficulty:'Kies zelf',controls:'Klik op een apparaat om te koken. Serveer bestellingen, bouw nieuwe spullen en kies een thema voor je restaurant.',file:'/games/restaurant-tycoon.html',art:'/art/restaurant-tycoon.svg',added:31},
+ {id:'stad',name:'Stad Tycoon',description:'Bouw een bruisende stad, verbind wijken en beheer de groei van je inwoners.',category:'Strategie',difficulty:'Gemiddeld',controls:'Gebruik je muis of tik om te bouwen en te selecteren. Gebruik de spelknoppen om de tijd te regelen.',file:'/games/stad.html',art:'/art/stad.svg',added:5},
+ {id:'park',name:'Meadow Farm',description:'Ontwikkel je eigen boerderij en verzorg je groene wereld.',category:'Strategie',difficulty:'Rustig',controls:'Klik of tik op de speelwereld en gebruik de knoppen in het spel.',file:'/games/park.html',art:'/art/park.svg',added:1},
+ {id:'supermarkt',name:'Supermarkt Tycoon',description:'Richt je supermarkt in en houd de winkel draaiende voor je klanten.',category:'Management',difficulty:'Gemiddeld',controls:'Klik of tik om onderdelen te kiezen en beheer je winkel via het menu.',file:'/games/supermarkt.html',art:'/art/supermarkt.svg',added:4},
+ {id:'vliegveld',name:'Vliegveld Tycoon',description:'Ontwikkel een vliegveld en organiseer de dagelijkse luchthavenactiviteiten.',category:'Management',difficulty:'Uitdagend',controls:'Gebruik de muis of het aanraakscherm en de knoppen in het spel.',file:'/games/vliegveld.html',art:'/art/vliegveld.svg',added:3},
+ {id:'voetbal',name:'Voetbal Manager Tycoon',description:'Leid je voetbalclub en neem beslissingen over je team en seizoen.',category:'Sport',difficulty:'Gemiddeld',controls:'Selecteer spelers en acties met de muis of het aanraakscherm.',file:'/games/voetbal.html',art:'/art/voetbal.svg',added:2}
+];
+export const games: Game[] = [...tycoons,...arcadeGames];
+export const categories = ['Strategie','Management','Sport','Racen','Kleuren','Behendigheid','Puzzels','Arcade','Avontuur'];
