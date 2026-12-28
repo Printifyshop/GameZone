@@ -5,8 +5,9 @@ let html=read('dist/index.html').replace(/<script>if\(location\.protocol==="file
 const jsPath=html.match(/<script[^>]+src="([^"]+)"[^>]*><\/script>/)?.[1];
 const cssPath=html.match(/<link[^>]+href="([^"]+\.css)"[^>]*>/)?.[1];
 if(!jsPath || !cssPath) throw Error('Vite-build ontbreekt');
-const js=read(resolve('dist','.'+jsPath));
-let css=read(resolve('dist','.'+cssPath));
+const localAsset=p=>resolve('dist','.'+p.replace(/^\/GameZone\//,'/'));
+const js=read(localAsset(jsPath));
+let css=read(localAsset(cssPath));
 const files={};
 for(const name of readdirSync('public/art')){
  const data='data:image/svg+xml;base64,'+readFileSync('public/art/'+name).toString('base64');

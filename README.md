@@ -36,3 +36,12 @@ Als de map `dist` aanwezig is, start je GameZone met `python3 serve.py`. Open da
 De catalogus bevat 67 spellen. Zeven tycoonspellen en 60 arcadespellen, verdeeld over 20 spelmechanieken met varianten in snelheid, doelen en regels. De arcadespellen gebruiken Canvas 2D. Phaser en Three.js zijn nog niet geïntegreerd. De knop Herstart herlaadt het spel en behoudt eventuele opgeslagen voortgang. Pauze en geluid werken via de bestaande spelknoppen waar die aanwezig zijn. Arcadespellen bewaren hun highscores lokaal en geven die door aan het platform waar de browser opslag toestaat. Tycoonspellen leveren nog geen platformhighscore. Populair sorteert op lokaal geregistreerde starts. Aanbevolen gebruikt de catalogusvolgorde omgekeerd.
 
 Voor publicatie moet de webserver onbekende app-routes naar index.html verwijzen, met behoud van statische bestanden onder /games en /art.
+
+## Multiplayer en extra's
+
+- Bij geschikte arcadegames staat de badge `2 spelers`. Op de spelpagina kun je solo of lokale multiplayer kiezen. De twee spelers spelen om de beurt op hetzelfde toestel; speler 2 krijgt na speler 1 de telefoon of tablet.
+- Tikken, slepen en de ingebouwde aanraakknoppen blijven beschikbaar op telefoons; de pagina's passen zich aan een smal scherm aan.
+- **Dagelijkse doelen** houden bijgehouden hoeveel verschillende games en genres je die dag opent. Na twee doelen kun je 60 XP claimen. Je XP en levels staan lokaal op dit toestel.
+- **Trofeeën** volgen je eerste ronde, vijf verschillende games, vijf favorieten en een score van 100. Met **Verras me** opent GameZone willekeurig een andere game.
+
+De multiplayer is lokaal op één toestel. Online samen spelen op aparte telefoons vraagt om een realtime server of een externe matchmaking/signalingdienst; die zit niet in deze GitHub Pages-build.
