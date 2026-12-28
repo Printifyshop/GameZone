@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restaurant Tycoon</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#172735;color:#f6f1e7;font:15px system-ui,sans-serif}button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 14px;font-weight:700;color:#19352e;background:#b9edb7}button:hover{filter:brightness(1.09)}button:disabled{opacity:.45;cursor:default}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;background:#203544;border-bottom:1px solid #405566;flex-wrap:wrap}h1{font-size:clamp(22px,3vw,34px);margin:0;letter-spacing:-1.5px}small,.muted{color:#b4c5cb}.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{padding:9px 13px;background:#142733;border-radius:12px;font-weight:700}.layout{max-width:1450px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}.panel{background:#203544;border:1px solid #405566;border-radius:18px;padding:14px}.scene{padding:10px;overflow:hidden}canvas{width:100%;height:auto;display:block;border-radius:12px;touch-action:manipulation;cursor:pointer}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.secondary{background:#395366;color:#f5f2eb}.danger{background:#f4bd86;color:#432e1d}h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:0 0 4px}.side{display:flex;flex-direction:column;gap:12px}.card{background:#172a38;border-radius:12px;padding:10px;margin:7px 0}.row{display:flex;justify-content:space-between;gap:8px;align-items:center}.bar{height:7px;border-radius:8px;background:#405465;overflow:hidden;margin-top:7px}.fill{height:100%;background:#83df99;border-radius:8px}.urgent{background:#ff986f}.shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.shop button{text-align:left;padding:9px;font-size:13px;background:#324b5d;color:#fff}.shop button.active{outline:2px solid #a9edaa;background:#41644e}.shop span{display:block;color:#c3d6dc;font-size:11px;margin-top:3px}.recipes{display:flex;gap:6px;flex-wrap:wrap}.recipes button{font-size:13px;padding:8px}.notice{min-height:24px;color:#ffe1a3;font-size:14px;margin:8px 3px}.help{font-size:13px;line-height:1.55}.tag{font-size:11px;background:#466175;padding:3px 7px;border-radius:8px}details summary{cursor:pointer;font-weight:700}#station:empty{display:none}@media(max-width:850px){.layout{grid-template-columns:1fr;padding:9px;gap:10px}.side{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}header{padding:12px}} 
+button{min-height:42px}.recipes button,#collect{font-size:17px;padding:13px 17px}.card button{min-height:36px}.notice{font-size:16px;font-weight:650}#station:not(:empty){border:2px solid #9edca3} .shop button{min-height:54px}</style>
+<header><div><h1 id="brandName">🍳 Restaurant Tycoon</h1><small>Jouw restaurant van bovenaf</small></div><div class="stats"><div class="stat" id="cash">💰 100</div><div class="stat" id="level">⭐ Level 1</div><div class="stat" id="served">🍽️ 0</div></div></header>
+<main class="layout"><section><div class="panel scene"><canvas id="game" width="1000" height="700" aria-label="Restaurant plattegrond, klik op een apparaat of lege plek"></canvas><div class="toolbar"><button class="secondary" id="pause">⏸ Pauze</button><button class="secondary" id="build">🔨 Bouwen</button><button class="secondary" id="speed">⏱ 1×</button><button class="secondary" id="easy">Makkelijk</button><button class="secondary" id="sound">🔇 Geluid</button><button class="secondary" id="theme">🎨 Thema: Klassiek</button><button class="secondary" id="rename">✏️ Naam wijzigen</button></div><div class="notice" id="notice">Klik op een apparaat om te koken.</div></div><div class="panel help" style="margin-top:12px"><details open><summary>Zo speel je</summary>1. Klik op een keukenapparaat. Kies een gerecht.<br>2. Wacht tot er KLAAR staat. Klik op Pak gerecht.<br>3. Klik op Serveer bij de bestelling. Hoera, je verdient munten!<br>4. Koop met munten nieuwe tafels en machines. In de makkelijke stand brandt niets aan en wachten de gasten op je.</details></div><div class="panel" id="station" style="margin-top:12px"></div></section>
+<aside class="side"><section class="panel"><div class="row"><h2>Bestellingen</h2><span class="tag" id="queue">0 / 6</span></div><div id="orders"></div></section><section class="panel"><h2>🏗️ Bouw winkel</h2><div class="muted" style="font-size:12px;margin-bottom:9px">Kies iets en klik op een lege tegel.</div><div class="shop" id="shop"></div></section><section class="panel"><h2>🏆 Voortgang</h2><div id="progress"></div><button id="reset" class="secondary" style="margin-top:10px;font-size:12px">Nieuw spel</button></section></aside></main>
+<script>
+const $=id=>document.getElementById(id), canvas=$('game'),ctx=canvas.getContext('2d');
+const W=10,H=7,T=92,OX=40,OY=28;
+const types={
+ stove:{name:'Fornuis',icon:'🔥',cost:65,level:1}, microwave:{name:'Magnetron',icon:'📟',cost:45,level:1},
+ drink:{name:'Drankenmachine',icon:'🥤',cost:55,level:1}, table:{name:'Tafel',icon:'🪑',cost:30,level:1},
+ oven:{name:'Oven',icon:'♨️',cost:95,level:2}, fryer:{name:'Frituur',icon:'🍟',cost:80,level:3}
+};
+const recipes=[
+ {id:'egg',name:'Gebakken ei',icon:'🍳',type:'stove',time:5,price:18,level:1},
+ {id:'pasta',name:'Pasta',icon:'🍝',type:'stove',time:9,price:30,level:1},
+ {id:'rice',name:'Rijst',icon:'🍚',type:'stove',time:7,price:23,level:1},
+ {id:'burger',name:'Burger',icon:'🍔',type:'stove',time:10,price:36,level:2},
+ {id:'soup',name:'Soep',icon:'🥣',type:'microwave',time:6,price:20,level:1},
+ {id:'vegetables',name:'Groente',icon:'🥦',type:'microwave',time:5,price:18,level:1},
+ {id:'tea',name:'Thee',icon:'🍵',type:'drink',time:4,price:14,level:1},
+ {id:'juice',name:'Sap',icon:'🧃',type:'drink',time:5,price:19,level:1},
+ {id:'lemonade',name:'Limonade',icon:'🍋',type:'drink',time:6,price:23,level:2},
+ {id:'pizza',name:'Pizza',icon:'🍕',type:'oven',time:11,price:42,level:2},
+ {id:'bread',name:'Brood',icon:'🥖',type:'oven',time:8,price:28,level:2},
+ {id:'cake',name:'Taart',icon:'🍰',type:'oven',time:12,price:48,level:3},
+ {id:'fries',name:'Friet',icon:'🍟',type:'fryer',time:7,price:32,level:3},
+ {id:'nuggets',name:'Nuggets',icon:'🍗',type:'fryer',time:8,price:38,level:3}
+];
+const recipe=id=>recipes.find(r=>r.id===id);
+let easy=true;try{easy=localStorage.getItem("restaurantEasy")!=="false"}catch(e){}
+const themes=[{name:'Klassiek',kitchen:['#aabfc0','#b9ccca'],floor:['#dca970','#e6b981'],wall:'#637c83',accent:'#83df99'},{name:'Midnight',kitchen:['#526077','#64758b'],floor:['#43506b','#53617e'],wall:'#8f83d6',accent:'#ad91ff'},{name:'Citroen',kitchen:['#9bb99c','#b6cba8'],floor:['#e8c86d','#f2dc8d'],wall:'#739475',accent:'#ffe17d'}];let themeIndex=0;try{const savedTheme=Number(localStorage.getItem('restaurantTheme')||0);themeIndex=Number.isFinite(savedTheme)?((savedTheme%themes.length)+themes.length)%themes.length:0}catch(e){}let restaurantName='Restaurant Tycoon';try{restaurantName=localStorage.getItem('restaurantName')||restaurantName}catch(e){}let animationTime=0;
+function showTheme(){const t=themes[themeIndex];$('theme').textContent='🎨 Thema: '+t.name;document.documentElement.style.setProperty('--game-accent',t.accent);$('brandName').textContent='🍳 '+restaurantName}
+let state,mode='play',chosen=null,selected=null,paused=false,speed=1,last=performance.now(),saveClock=0,uiClock=0,beep=false,ac;
+function fresh(){return {cash:100,xp:0,served:0,missed:0,clock:0,next:1,arrival:2,objects:[{x:1,y:1,type:'stove'},{x:3,y:1,type:'microwave'},{x:5,y:1,type:'drink'},{x:7,y:1,type:'table'},{x:8,y:4,type:'table'},{x:2,y:4,type:'table'}],orders:[],plates:[]}}
+try{state=JSON.parse(localStorage.getItem('restaurantTycoonNL'))||fresh();if(!Array.isArray(state.objects)||!Array.isArray(state.orders)||!Array.isArray(state.plates))state=fresh()}catch(e){state=fresh()}
+function level(){return 1+Math.floor(state.xp/6)}
+function save(){try{localStorage.setItem('restaurantTycoonNL',JSON.stringify(state))}catch(e){}}
+function note(s){$('notice').textContent=s}
+function tone(){if(!beep)return;try{ac=ac||new AudioContext();let o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=650;g.gain.setValueAtTime(.035,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.13);o.start();o.stop(ac.currentTime+.14)}catch(e){}}
+function addOrder(){let tables=state.objects.filter(o=>o.type==='table');let available=tables.filter(t=>!state.orders.some(o=>o.x===t.x&&o.y===t.y));if(!available.length||state.orders.length>=6)return;let t=available[Math.floor(Math.random()*available.length)],pool=recipes.filter(r=>r.level<=level()&&state.objects.some(o=>o.type===r.type));let r=pool[Math.floor(Math.random()*pool.length)];state.orders.push({id:state.next++,rid:r.id,x:t.x,y:t.y,left:easy?240:65+Math.random()*25});tone()}
+function rect(x,y,w,h,c,r=8){ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function circle(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+function label(s,x,y,size=14,c='#fff'){ctx.fillStyle=c;ctx.font='700 '+size+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(s,x,y)}
+function draw(){
+ ctx.clearRect(0,0,1000,700);rect(0,0,1000,700,'#142733',0);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+ let X=OX+x*T,Y=OY+y*T;let kitchen=y<3,theme=themes[themeIndex];rect(X,Y,T-2,T-2,kitchen?theme.kitchen[(x+y)%2]:theme.floor[(x+y)%2],3);
+ if(!kitchen){ctx.strokeStyle='#c8915c55';ctx.lineWidth=1;for(let j=1;j<4;j++){ctx.beginPath();ctx.moveTo(X+5,Y+j*22);ctx.lineTo(X+85,Y+j*22);ctx.stroke()}}
+ if(mode==='build'&&!state.objects.some(o=>o.x===x&&o.y===y)){ctx.strokeStyle='#efffdcbb';ctx.setLineDash([5,5]);ctx.strokeRect(X+7,Y+7,T-16,T-16);ctx.setLineDash([]);label('+',X+45,Y+45,23,'#ffffffaa')}
+ }
+ // outer walls and kitchen partition
+ rect(25,15,950,12,themes[themeIndex].wall,4);rect(25,15,14,663,themes[themeIndex].wall,4);rect(960,15,14,663,themes[themeIndex].wall,4);
+ rect(40,303,310,9,'#667d82',3);rect(646,303,314,9,'#667d82',3);
+ rect(40,670,350,12,'#637c83',4);rect(610,670,350,12,'#637c83',4);
+ label('INGANG',500,679,12,'#a8c1c6');
+ for(let o of state.objects){let X=OX+o.x*T+45,Y=OY+o.y*T+45;
+ if(o.type==='table'){
+ for(let [dx,dy] of [[-32,0],[32,0],[0,-30],[0,30]]){rect(X+dx-10,Y+dy-10,20,20,'#79503b',6);rect(X+dx-8,Y+dy-8,16,16,'#a66c43',5)}
+ rect(X-29,Y-24,58,54,'#98603a',12);rect(X-29,Y-28,58,52,'#f1cb85',11);circle(X,Y-2,14,'#fff2dc');circle(X,Y-2,9,'#e1d8be');
+ let order=state.orders.find(a=>a.x===o.x&&a.y===o.y);
+ if(order){let bob=Math.sin(animationTime*2.8+order.id)*2.5;circle(X-25,Y+23,11,'#3b8391');circle(X+25,Y+23,11,'#a95f79');rect(X-32,Y-51+bob,64,26,'#173442',9);label(recipe(order.rid).icon+(easy?' ✓':' '+Math.ceil(order.left)+'s'),X,Y-38+bob,13);rect(X-25,Y-23,50,4,'#596a70',2);rect(X-25,Y-23,50*(easy?1:Math.min(1,order.left/75)),4,order.left<15?'#ff785e':'#55b875',2)}
+ }else{
+ rect(X-38,Y-34,76,72,'#53666b',11);rect(X-38,Y-38,76,69,'#e2e8e4',10);
+ if(o.type==='stove'){for(let dx of [-17,16])for(let dy of [-18,8]){circle(X+dx,Y+dy,11,'#34434a');circle(X+dx,Y+dy,7,'#66777a');circle(X+dx,Y+dy,3,'#33434b');circle(X+dx,Y+dy,4+Math.sin(animationTime*5+dx+dy)*1.1,'#ffb454aa')}}
+ if(o.type==='microwave'||o.type==='oven'){rect(X-31,Y-28,48,42,o.type==='oven'?'#514c49':'#344c57',6);rect(X-25,Y-22,36,29,'#66818a',4);rect(X+21,Y-24,9,10,'#4e806d',2);circle(X+25,Y+2,5,'#75868b')}
+ if(o.type==='drink'){rect(X-28,Y-30,55,43,'#54778a',7);for(let dx of [-16,0,16]){rect(X+dx-5,Y-24,10,20,dx<0?'#e98e70':dx===0?'#e9c363':'#80c6a9',3);rect(X+dx-3,Y-3,6,9,'#d7e2e1',2)}}
+ if(o.type==='fryer'){rect(X-28,Y-28,56,42,'#526975',6);rect(X-21,Y-22,42,29,'#9b8052',4)}
+ label(types[o.type].name,X,Y+23,11,'#21333b');
+ if(o.job){let r=recipe(o.job.rid),p=o.job.elapsed/r.time;rect(X-36,Y-54,72,17,'#173442',6);rect(X-32,Y-50,64*Math.min(1,p),9,p>=1?'#91e79b':'#f6b95d',4);label(p>=1?'KLAAR':Math.ceil(r.time-o.job.elapsed)+'s',X,Y-64,12,p>=1?'#175f3a':'#263d46')}
+ }
+ if(selected===o){ctx.strokeStyle='#8effad';ctx.lineWidth=4;ctx.strokeRect(X-42,Y-42,84,84)}
+ }
+}
+function renderOrders(){
+ $('queue').textContent=state.orders.length+' / 6';
+ $('orders').innerHTML=state.orders.length?state.orders.map(o=>{let r=recipe(o.rid),n=state.plates.filter(p=>p===r.id).length;return '<div class="card"><div class="row"><h3>'+r.icon+' '+r.name+'</h3><span class="tag">'+(easy?'Wacht op jou':Math.ceil(o.left)+'s')+'</span></div><div class="row"><small>Tafel '+(state.objects.filter(t=>t.type==='table').findIndex(t=>t.x===o.x&&t.y===o.y)+1)+' · +'+r.price+' 💰</small><button data-serve="'+o.id+'" '+(n?'':'disabled')+' style="font-size:12px;padding:6px 9px">Serveer</button></div><div class="bar"><div class="fill '+(o.left<15?'urgent':'')+'" style="width:'+Math.min(100,o.left/80*100)+'%"></div></div></div>'}).join(''):'<small>Nieuwe gasten komen vanzelf.</small>';
+}
+function renderShop(){
+ $('shop').innerHTML=Object.entries(types).map(([k,t])=>'<button data-buy="'+k+'" class="'+(chosen===k?'active':'')+'" '+(level()<t.level?'disabled':'')+'>'+t.icon+' '+t.name+'<span>'+(level()<t.level?'🔒 Level '+t.level:t.cost+' munten')+'</span></button>').join('');
+}
+function renderProgress(){
+ $('cash').textContent='💰 '+state.cash;$('level').textContent='⭐ Level '+level();$('served').textContent='🍽️ '+state.served;
+ let xp=state.xp%6;$('progress').innerHTML='<small>'+xp+' / 6 sterren voor level '+(level()+1)+'</small><div class="bar"><div class="fill" style="width:'+xp/6*100+'%"></div></div><p class="muted" style="font-size:12px;margin:9px 0">Geserveerd: '+state.served+' · Gemist: '+state.missed+'</p><small>🍕 Oven vanaf level 2<br>🍟 Frituur vanaf level 3</small>';
+}
+function station(){
+ let s=$('station');if(!selected){s.innerHTML='';return}
+ let o=selected;if(o.type==='table'){s.innerHTML='<h2>🪑 Tafel</h2><p class="muted">Bestelbonnen verschijnen bij deze tafel. Serveer via Bestellingen.</p>';return}
+ let r=o.job&&recipe(o.job.rid);
+ s.innerHTML='<h2>'+types[o.type].icon+' '+types[o.type].name+'</h2>'+(r?'<div class="card"><h3>'+r.icon+' '+r.name+'</h3><div id="jobstatus"></div><button id="collect" style="margin-top:8px">Pak gerecht</button></div>':'<div class="recipes">'+recipes.filter(r=>r.type===o.type).map(r=>'<button data-cook="'+r.id+'" '+(level()<r.level?'disabled':'')+'>'+r.icon+' '+r.name+' · '+r.time+'s</button>').join('')+'</div>');
+ updateJob();
+}
+function updateJob(){if(selected&&selected.job&&$('jobstatus')){let j=selected.job,r=recipe(j.rid),ready=j.elapsed>=r.time;$('jobstatus').textContent=ready?(easy?'🌟 Klaar! Pak je gerecht.':'Klaar! Pak het voordat het aanbrandt.'):Math.ceil(r.time-j.elapsed)+' seconden koken';$('collect').disabled=!ready}}
+function refresh(){renderOrders();renderShop();renderProgress();station()}
+function serve(id){let o=state.orders.find(a=>a.id===id);if(!o)return;let i=state.plates.indexOf(o.rid);if(i<0){note('Kook eerst '+recipe(o.rid).name+'.');return}state.plates.splice(i,1);state.orders=state.orders.filter(a=>a.id!==id);let old=level();state.cash+=recipe(o.rid).price;state.served++;state.xp++;note(level()>old?'🎉 Level omhoog! Nieuwe spullen zijn vrijgespeeld.':'Geserveerd! +'+recipe(o.rid).price+' munten.');tone();refresh();save()}
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b)return;
+ if(b.dataset.buy){chosen=b.dataset.buy;mode='build';selected=null;$('build').textContent='✖ Stop bouwen';note('Klik op een lege tegel voor '+types[chosen].name+'.');renderShop();station()}
+ if(b.dataset.cook){if(paused){note('Hervat het spel om te koken.');return}let r=recipe(b.dataset.cook);if(selected&&!selected.job&&r.type===selected.type){selected.job={rid:r.id,elapsed:0};note(r.name+' staat op het apparaat.');station();save()}}
+ if(b.id==='collect'&&selected&&selected.job){let r=recipe(selected.job.rid);if(selected.job.elapsed>=r.time){state.plates.push(r.id);delete selected.job;note(r.name+' ligt klaar. Serveer de bestelling.');station();renderOrders();tone();save()}}
+ if(b.dataset.serve)serve(+b.dataset.serve);
+});
+canvas.addEventListener('click',e=>{let box=canvas.getBoundingClientRect(),px=(e.clientX-box.left)*1000/box.width,py=(e.clientY-box.top)*700/box.height,x=Math.floor((px-OX)/T),y=Math.floor((py-OY)/T);if(x<0||x>=W||y<0||y>=H)return;let o=state.objects.find(o=>o.x===x&&o.y===y);
+ if(mode==='build'&&chosen){if(o){note('Deze tegel is bezet.');return}let t=types[chosen];if(state.cash<t.cost){note('Je hebt meer munten nodig.');return}if(y<3&&chosen==='table'){note('Plaats tafels in de eetzaal onder de keuken.');return}state.cash-=t.cost;state.objects.push({x,y,type:chosen});note(t.name+' geplaatst!');mode='play';chosen=null;$('build').textContent='🔨 Bouwen';refresh();save();return}
+ if(o){selected=o;station();if(o.type==='table'){let order=state.orders.find(a=>a.x===x&&a.y===y);if(order){note('Bestelling: '+recipe(order.rid).name);serve(order.id)}}else {note('Kies een gerecht bij het apparaat hieronder.');$('station').scrollIntoView({behavior:'smooth',block:'nearest'})}}else{selected=null;station()}
+});
+$('build').onclick=()=>{mode=mode==='build'?'play':'build';chosen=null;selected=null;$('build').textContent=mode==='build'?'✖ Stop bouwen':'🔨 Bouwen';note(mode==='build'?'Kies iets uit de bouw winkel.':'Klik op een apparaat.');renderShop();station()};
+$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'▶ Hervat':'⏸ Pauze';note(paused?'Spel gepauzeerd.':'Spel hervat.')};
+$('speed').onclick=()=>{speed=speed===1?1.5:speed===1.5?2:1;$('speed').textContent='⏱ '+speed+'×'};
+$('theme').onclick=()=>{themeIndex=(themeIndex+1)%themes.length;try{localStorage.setItem('restaurantTheme',String(themeIndex))}catch(e){}showTheme();note('Nieuw thema gekozen: '+themes[themeIndex].name+'.')};$('rename').onclick=()=>{let n=prompt('Hoe heet jouw restaurant?',restaurantName);if(n&&n.trim()){restaurantName=n.trim().slice(0,28);try{localStorage.setItem('restaurantName',restaurantName)}catch(e){}showTheme();note('Welkom bij '+restaurantName+'!')}};
+function showEasy(){ $('easy').textContent=easy?'Makkelijk':'🔥 Uitdaging'; }
+$('easy').onclick=()=>{easy=!easy;try{localStorage.setItem('restaurantEasy',String(easy))}catch(e){};if(!easy){for(let o of state.orders)o.left=Math.min(o.left,85);for(let o of state.objects)if(o.job){let r=recipe(o.job.rid);o.job.elapsed=Math.min(o.job.elapsed,r.time+5)}}showEasy();note(easy?'Gasten wachten en eten brandt niet aan.':'Houd de timers in de gaten!');station();renderOrders()};
+showEasy();showTheme();
+$('sound').onclick=()=>{beep=!beep;$('sound').textContent=beep?'🔊 Geluid':'🔇 Geluid';tone()};
+$('reset').onclick=()=>{if(confirm('Al je voortgang wissen en opnieuw beginnen?')){state=fresh();selected=null;chosen=null;mode='play';paused=false;$('pause').textContent='⏸ Pauze';$('build').textContent='🔨 Bouwen';refresh();save();note('Nieuw restaurant gestart.')}};
+function frame(now){let dt=Math.min(.05,(now-last)/1000);last=now;animationTime+=dt;if(!paused){dt*=speed;state.clock+=dt;state.arrival-=dt;
+ if(state.arrival<=0){addOrder();state.arrival=8+Math.random()*5}
+ for(let o of state.objects){if(o.job){let r=recipe(o.job.rid),before=o.job.elapsed;o.job.elapsed+=dt;if(before<r.time&&o.job.elapsed>=r.time){tone();note(r.name+' is klaar! Pak het op.')}if(!easy&&o.job.elapsed>=r.time+10){delete o.job;note(r.name+' is aangebrand. Probeer opnieuw.');if(selected===o)station()}}}
+ if(!easy)for(let o of state.orders)o.left-=dt;let expired=state.orders.filter(o=>o.left<=0);if(expired.length){state.missed+=expired.length;state.orders=state.orders.filter(o=>o.left>0);note('Een gast is vertrokken.');}
+ saveClock+=dt;uiClock+=dt;if(saveClock>3){save();saveClock=0}if(uiClock>.25){renderOrders();updateJob();uiClock=0}
+ }draw();requestAnimationFrame(frame)}
+refresh();requestAnimationFrame(frame);
+</script>
+</html>
