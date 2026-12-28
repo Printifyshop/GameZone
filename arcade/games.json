@@ -1,0 +1,1505 @@
+[
+  {
+    "config": {
+      "id": "arc-tap-1",
+      "name": "Lichtpunt Jacht",
+      "mode": "tap",
+      "help": "Raak de bewegende doelen voordat ze verdwijnen.",
+      "category": "Behendigheid",
+      "speed": 0.85,
+      "colors": 4,
+      "duration": 40,
+      "goal": 45,
+      "moves": 24,
+      "window": 0.14,
+      "timed": true,
+      "variant": 0
+    },
+    "description": "Raak de bewegende doelen voordat ze verdwijnen.",
+    "controls": "Klik of tik op de gekleurde doelen.",
+    "tone": [
+      "#7662f5",
+      "#282554",
+      "#aa92ff"
+    ],
+    "icon": "<circle cx=\"90\" cy=\"72\" r=\"32\"/><circle cx=\"90\" cy=\"72\" r=\"15\" fill=\"none\" stroke=\"white\" stroke-width=\"5\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-tap-2",
+      "name": "Bubbel Blits",
+      "mode": "tap",
+      "help": "Raak de bewegende doelen voordat ze verdwijnen.",
+      "category": "Behendigheid",
+      "speed": 1.05,
+      "colors": 4,
+      "duration": 50,
+      "goal": 55,
+      "moves": 22,
+      "window": 0.11,
+      "timed": true,
+      "variant": 1
+    },
+    "description": "Raak de bewegende doelen voordat ze verdwijnen.",
+    "controls": "Klik of tik op de gekleurde doelen.",
+    "tone": [
+      "#078ba8",
+      "#17374d",
+      "#72e6f4"
+    ],
+    "icon": "<circle cx=\"90\" cy=\"72\" r=\"32\"/><circle cx=\"90\" cy=\"72\" r=\"15\" fill=\"none\" stroke=\"white\" stroke-width=\"5\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-tap-3",
+      "name": "Sterren Tik",
+      "mode": "tap",
+      "help": "Raak de bewegende doelen voordat ze verdwijnen.",
+      "category": "Behendigheid",
+      "speed": 1.3,
+      "colors": 5,
+      "duration": 60,
+      "goal": 65,
+      "moves": 20,
+      "window": 0.08,
+      "timed": true,
+      "variant": 2
+    },
+    "description": "Raak de bewegende doelen voordat ze verdwijnen.",
+    "controls": "Klik of tik op de gekleurde doelen.",
+    "tone": [
+      "#bc558d",
+      "#43244d",
+      "#ff9fc6"
+    ],
+    "icon": "<circle cx=\"90\" cy=\"72\" r=\"32\"/><circle cx=\"90\" cy=\"72\" r=\"15\" fill=\"none\" stroke=\"white\" stroke-width=\"5\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-dodge-1",
+      "name": "Meteor Drift",
+      "mode": "dodge",
+      "help": "Ontwijk de obstakels en verzamel groene punten.",
+      "category": "Behendigheid",
+      "speed": 0.85,
+      "colors": 4,
+      "duration": 40,
+      "goal": 45,
+      "moves": 24,
+      "window": 0.14,
+      "timed": true,
+      "variant": 0
+    },
+    "description": "Ontwijk de obstakels en verzamel groene punten.",
+    "controls": "Sleep over het veld of gebruik de pijltjestoetsen.",
+    "tone": [
+      "#da793b",
+      "#493149",
+      "#ffc480"
+    ],
+    "icon": "<path d=\"M47 98 Q80 75 113 37 L104 77 135 66 86 110Z\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-dodge-2",
+      "name": "Vonk Ontwijker",
+      "mode": "dodge",
+      "help": "Ontwijk de obstakels en verzamel groene punten.",
+      "category": "Behendigheid",
+      "speed": 1.05,
+      "colors": 4,
+      "duration": 50,
+      "goal": 55,
+      "moves": 22,
+      "window": 0.11,
+      "timed": true,
+      "variant": 1
+    },
+    "description": "Ontwijk de obstakels en verzamel groene punten.",
+    "controls": "Sleep over het veld of gebruik de pijltjestoetsen.",
+    "tone": [
+      "#299873",
+      "#173c42",
+      "#81e8bc"
+    ],
+    "icon": "<path d=\"M47 98 Q80 75 113 37 L104 77 135 66 86 110Z\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-dodge-3",
+      "name": "Kometa Veld",
+      "mode": "dodge",
+      "help": "Ontwijk de obstakels en verzamel groene punten.",
+      "category": "Behendigheid",
+      "speed": 1.3,
+      "colors": 5,
+      "duration": 60,
+      "goal": 65,
+      "moves": 20,
+      "window": 0.08,
+      "timed": true,
+      "variant": 2
+    },
+    "description": "Ontwijk de obstakels en verzamel groene punten.",
+    "controls": "Sleep over het veld of gebruik de pijltjestoetsen.",
+    "tone": [
+      "#7662f5",
+      "#282554",
+      "#aa92ff"
+    ],
+    "icon": "<path d=\"M47 98 Q80 75 113 37 L104 77 135 66 86 110Z\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-race-1",
+      "name": "Neon Weg",
+      "mode": "race",
+      "help": "Rijd naar de finish, pak munten en vermijd verkeer. Houd spatie vast voor extra snelheid.",
+      "category": "Racen",
+      "speed": 0.85,
+      "colors": 4,
+      "duration": 40,
+      "goal": 45,
+      "moves": 24,
+      "window": 0.14,
+      "timed": false,
+      "variant": 0,
+      "distance": 650
+    },
+    "description": "Rijd naar de finish, pak munten en vermijd verkeer. Houd spatie vast voor extra snelheid.",
+    "controls": "Stuur met links en rechts of sleep over de baan. Houd spatie vast voor turbo.",
+    "tone": [
+      "#078ba8",
+      "#17374d",
+      "#72e6f4"
+    ],
+    "icon": "<path d=\"M40 104 65 54 116 54 142 104Z\"/><rect x=\"69\" y=\"61\" width=\"40\" height=\"19\" rx=\"5\" fill=\"#d9f9ff\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-race-2",
+      "name": "Turbo Circuit",
+      "mode": "race",
+      "help": "Rijd naar de finish, pak munten en vermijd verkeer. Houd spatie vast voor extra snelheid.",
+      "category": "Racen",
+      "speed": 1.05,
+      "colors": 4,
+      "duration": 50,
+      "goal": 55,
+      "moves": 22,
+      "window": 0.11,
+      "timed": false,
+      "variant": 1,
+      "distance": 800
+    },
+    "description": "Rijd naar de finish, pak munten en vermijd verkeer. Houd spatie vast voor extra snelheid.",
+    "controls": "Stuur met links en rechts of sleep over de baan. Houd spatie vast voor turbo.",
+    "tone": [
+      "#bc558d",
+      "#43244d",
+      "#ff9fc6"
+    ],
+    "icon": "<path d=\"M40 104 65 54 116 54 142 104Z\"/><rect x=\"69\" y=\"61\" width=\"40\" height=\"19\" rx=\"5\" fill=\"#d9f9ff\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-race-3",
+      "name": "Pixel Rally",
+      "mode": "race",
+      "help": "Rijd naar de finish, pak munten en vermijd verkeer. Houd spatie vast voor extra snelheid.",
+      "category": "Racen",
+      "speed": 1.3,
+      "colors": 5,
+      "duration": 60,
+      "goal": 65,
+      "moves": 20,
+      "window": 0.08,
+      "timed": false,
+      "variant": 2,
+      "distance": 950
+    },
+    "description": "Rijd naar de finish, pak munten en vermijd verkeer. Houd spatie vast voor extra snelheid.",
+    "controls": "Stuur met links en rechts of sleep over de baan. Houd spatie vast voor turbo.",
+    "tone": [
+      "#da793b",
+      "#493149",
+      "#ffc480"
+    ],
+    "icon": "<path d=\"M40 104 65 54 116 54 142 104Z\"/><rect x=\"69\" y=\"61\" width=\"40\" height=\"19\" rx=\"5\" fill=\"#d9f9ff\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-runner-1",
+      "name": "Baan Sprint",
+      "mode": "runner",
+      "help": "Wissel van baan om obstakels te ontwijken en punten te pakken.",
+      "category": "Racen",
+      "speed": 0.85,
+      "colors": 4,
+      "duration": 40,
+      "goal": 45,
+      "moves": 24,
+      "window": 0.14,
+      "timed": true,
+      "variant": 0
+    },
+    "description": "Wissel van baan om obstakels te ontwijken en punten te pakken.",
+    "controls": "Gebruik links en rechts of tik op de pijlen.",
+    "tone": [
+      "#299873",
+      "#173c42",
+      "#81e8bc"
+    ],
+    "icon": "<path d=\"M54 109 79 42 100 42 82 109ZM97 109 122 42 139 42 117 109Z\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-runner-2",
+      "name": "Stads Strook",
+      "mode": "runner",
+      "help": "Wissel van baan om obstakels te ontwijken en punten te pakken.",
+      "category": "Racen",
+      "speed": 1.05,
+      "colors": 4,
+      "duration": 50,
+      "goal": 55,
+      "moves": 22,
+      "window": 0.11,
+      "timed": true,
+      "variant": 1
+    },
+    "description": "Wissel van baan om obstakels te ontwijken en punten te pakken.",
+    "controls": "Gebruik links en rechts of tik op de pijlen.",
+    "tone": [
+      "#7662f5",
+      "#282554",
+      "#aa92ff"
+    ],
+    "icon": "<path d=\"M54 109 79 42 100 42 82 109ZM97 109 122 42 139 42 117 109Z\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-runner-3",
+      "name": "Horizon Runner",
+      "mode": "runner",
+      "help": "Wissel van baan om obstakels te ontwijken en punten te pakken.",
+      "category": "Racen",
+      "speed": 1.3,
+      "colors": 5,
+      "duration": 60,
+      "goal": 65,
+      "moves": 20,
+      "window": 0.08,
+      "timed": true,
+      "variant": 2
+    },
+    "description": "Wissel van baan om obstakels te ontwijken en punten te pakken.",
+    "controls": "Gebruik links en rechts of tik op de pijlen.",
+    "tone": [
+      "#078ba8",
+      "#17374d",
+      "#72e6f4"
+    ],
+    "icon": "<path d=\"M54 109 79 42 100 42 82 109ZM97 109 122 42 139 42 117 109Z\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-catch-1",
+      "name": "Fruit Vanger",
+      "mode": "catch",
+      "help": "Vang groene ballen en vermijd de roze ballen.",
+      "category": "Kleuren",
+      "speed": 0.85,
+      "colors": 4,
+      "duration": 40,
+      "goal": 45,
+      "moves": 24,
+      "window": 0.14,
+      "timed": true,
+      "variant": 0
+    },
+    "description": "Vang groene ballen en vermijd de roze ballen.",
+    "controls": "Beweeg je bak met je vinger, muis of pijltjes.",
+    "tone": [
+      "#bc558d",
+      "#43244d",
+      "#ff9fc6"
+    ],
+    "icon": "<path d=\"M42 79 57 112 121 112 137 79Z\"/><circle cx=\"88\" cy=\"53\" r=\"16\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-catch-2",
+      "name": "Regen Mand",
+      "mode": "catch",
+      "help": "Vang groene ballen en vermijd de roze ballen.",
+      "category": "Kleuren",
+      "speed": 1.05,
+      "colors": 4,
+      "duration": 50,
+      "goal": 55,
+      "moves": 22,
+      "window": 0.11,
+      "timed": true,
+      "variant": 1
+    },
+    "description": "Vang groene ballen en vermijd de roze ballen.",
+    "controls": "Beweeg je bak met je vinger, muis of pijltjes.",
+    "tone": [
+      "#da793b",
+      "#493149",
+      "#ffc480"
+    ],
+    "icon": "<path d=\"M42 79 57 112 121 112 137 79Z\"/><circle cx=\"88\" cy=\"53\" r=\"16\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-catch-3",
+      "name": "Kleur Oogst",
+      "mode": "catch",
+      "help": "Vang groene ballen en vermijd de roze ballen.",
+      "category": "Kleuren",
+      "speed": 1.3,
+      "colors": 5,
+      "duration": 60,
+      "goal": 65,
+      "moves": 20,
+      "window": 0.08,
+      "timed": true,
+      "variant": 2
+    },
+    "description": "Vang groene ballen en vermijd de roze ballen.",
+    "controls": "Beweeg je bak met je vinger, muis of pijltjes.",
+    "tone": [
+      "#299873",
+      "#173c42",
+      "#81e8bc"
+    ],
+    "icon": "<path d=\"M42 79 57 112 121 112 137 79Z\"/><circle cx=\"88\" cy=\"53\" r=\"16\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-basket-1",
+      "name": "Basket Boog",
+      "mode": "basket",
+      "help": "Mik je worpen op de basket en scoor in twaalf pogingen.",
+      "category": "Sport",
+      "speed": 0.85,
+      "colors": 4,
+      "duration": 40,
+      "goal": 45,
+      "moves": 24,
+      "window": 0.14,
+      "timed": false,
+      "variant": 0
+    },
+    "description": "Mik je worpen op de basket en scoor in twaalf pogingen.",
+    "controls": "Tik of klik links of rechts van het midden om te mikken en te gooien.",
+    "tone": [
+      "#7662f5",
+      "#282554",
+      "#aa92ff"
+    ],
+    "icon": "<circle cx=\"90\" cy=\"74\" r=\"34\"/><path d=\"M58 67 122 82 M80 42 101 106 M64 96 114 50\" fill=\"none\" stroke=\"#743e39\" stroke-width=\"4\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-basket-2",
+      "name": "Hoop Helden",
+      "mode": "basket",
+      "help": "Mik je worpen op de basket en scoor in twaalf pogingen.",
+      "category": "Sport",
+      "speed": 1.05,
+      "colors": 4,
+      "duration": 50,
+      "goal": 55,
+      "moves": 22,
+      "window": 0.11,
+      "timed": false,
+      "variant": 1
+    },
+    "description": "Mik je worpen op de basket en scoor in twaalf pogingen.",
+    "controls": "Tik of klik links of rechts van het midden om te mikken en te gooien.",
+    "tone": [
+      "#078ba8",
+      "#17374d",
+      "#72e6f4"
+    ],
+    "icon": "<circle cx=\"90\" cy=\"74\" r=\"34\"/><path d=\"M58 67 122 82 M80 42 101 106 M64 96 114 50\" fill=\"none\" stroke=\"#743e39\" stroke-width=\"4\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-basket-3",
+      "name": "Straat Basket",
+      "mode": "basket",
+      "help": "Mik je worpen op de basket en scoor in twaalf pogingen.",
+      "category": "Sport",
+      "speed": 1.3,
+      "colors": 5,
+      "duration": 60,
+      "goal": 65,
+      "moves": 20,
+      "window": 0.08,
+      "timed": false,
+      "variant": 2
+    },
+    "description": "Mik je worpen op de basket en scoor in twaalf pogingen.",
+    "controls": "Tik of klik links of rechts van het midden om te mikken en te gooien.",
+    "tone": [
+      "#bc558d",
+      "#43244d",
+      "#ff9fc6"
+    ],
+    "icon": "<circle cx=\"90\" cy=\"74\" r=\"34\"/><path d=\"M58 67 122 82 M80 42 101 106 M64 96 114 50\" fill=\"none\" stroke=\"#743e39\" stroke-width=\"4\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-football-1",
+      "name": "Penalty Park",
+      "mode": "football",
+      "help": "Schiet langs de bewegende keeper in twaalf pogingen.",
+      "category": "Sport",
+      "speed": 0.85,
+      "colors": 4,
+      "duration": 40,
+      "goal": 45,
+      "moves": 24,
+      "window": 0.14,
+      "timed": false,
+      "variant": 0
+    },
+    "description": "Schiet langs de bewegende keeper in twaalf pogingen.",
+    "controls": "Klik of tik op de gewenste richting in het veld.",
+    "tone": [
+      "#da793b",
+      "#493149",
+      "#ffc480"
+    ],
+    "icon": "<circle cx=\"90\" cy=\"74\" r=\"34\" fill=\"#eaf4ff\"/><path d=\"m90 57 17 12-6 19H79l-6-19Z\" fill=\"#424675\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-football-2",
+      "name": "Keeper Kloppend",
+      "mode": "football",
+      "help": "Schiet langs de bewegende keeper in twaalf pogingen.",
+      "category": "Sport",
+      "speed": 1.05,
+      "colors": 4,
+      "duration": 50,
+      "goal": 55,
+      "moves": 22,
+      "window": 0.11,
+      "timed": false,
+      "variant": 1
+    },
+    "description": "Schiet langs de bewegende keeper in twaalf pogingen.",
+    "controls": "Klik of tik op de gewenste richting in het veld.",
+    "tone": [
+      "#299873",
+      "#173c42",
+      "#81e8bc"
+    ],
+    "icon": "<circle cx=\"90\" cy=\"74\" r=\"34\" fill=\"#eaf4ff\"/><path d=\"m90 57 17 12-6 19H79l-6-19Z\" fill=\"#424675\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-football-3",
+      "name": "Doel Draaier",
+      "mode": "football",
+      "help": "Schiet langs de bewegende keeper in twaalf pogingen.",
+      "category": "Sport",
+      "speed": 1.3,
+      "colors": 5,
+      "duration": 60,
+      "goal": 65,
+      "moves": 20,
+      "window": 0.08,
+      "timed": false,
+      "variant": 2
+    },
+    "description": "Schiet langs de bewegende keeper in twaalf pogingen.",
+    "controls": "Klik of tik op de gewenste richting in het veld.",
+    "tone": [
+      "#7662f5",
+      "#282554",
+      "#aa92ff"
+    ],
+    "icon": "<circle cx=\"90\" cy=\"74\" r=\"34\" fill=\"#eaf4ff\"/><path d=\"m90 57 17 12-6 19H79l-6-19Z\" fill=\"#424675\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-paddle-1",
+      "name": "Tafel Tennis Neon",
+      "mode": "paddle",
+      "help": "Kaats de bal terug en versla de computer.",
+      "category": "Sport",
+      "speed": 0.85,
+      "colors": 4,
+      "duration": 40,
+      "goal": 45,
+      "moves": 24,
+      "window": 0.14,
+      "timed": true,
+      "variant": 0
+    },
+    "description": "Kaats de bal terug en versla de computer.",
+    "controls": "Beweeg je racket met muis, vinger of pijltjes.",
+    "tone": [
+      "#078ba8",
+      "#17374d",
+      "#72e6f4"
+    ],
+    "icon": "<rect x=\"48\" y=\"65\" width=\"73\" height=\"28\" rx=\"14\"/><circle cx=\"118\" cy=\"43\" r=\"12\" fill=\"#fff\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-paddle-2",
+      "name": "Racket Rally",
+      "mode": "paddle",
+      "help": "Kaats de bal terug en versla de computer.",
+      "category": "Sport",
+      "speed": 1.05,
+      "colors": 4,
+      "duration": 50,
+      "goal": 55,
+      "moves": 22,
+      "window": 0.11,
+      "timed": true,
+      "variant": 1
+    },
+    "description": "Kaats de bal terug en versla de computer.",
+    "controls": "Beweeg je racket met muis, vinger of pijltjes.",
+    "tone": [
+      "#bc558d",
+      "#43244d",
+      "#ff9fc6"
+    ],
+    "icon": "<rect x=\"48\" y=\"65\" width=\"73\" height=\"28\" rx=\"14\"/><circle cx=\"118\" cy=\"43\" r=\"12\" fill=\"#fff\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-paddle-3",
+      "name": "Paddle Arena",
+      "mode": "paddle",
+      "help": "Kaats de bal terug en versla de computer.",
+      "category": "Sport",
+      "speed": 1.3,
+      "colors": 5,
+      "duration": 60,
+      "goal": 65,
+      "moves": 20,
+      "window": 0.08,
+      "timed": true,
+      "variant": 2
+    },
+    "description": "Kaats de bal terug en versla de computer.",
+    "controls": "Beweeg je racket met muis, vinger of pijltjes.",
+    "tone": [
+      "#da793b",
+      "#493149",
+      "#ffc480"
+    ],
+    "icon": "<rect x=\"48\" y=\"65\" width=\"73\" height=\"28\" rx=\"14\"/><circle cx=\"118\" cy=\"43\" r=\"12\" fill=\"#fff\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-bricks-1",
+      "name": "Neon Breker",
+      "mode": "bricks",
+      "help": "Breek alle gekleurde stenen met je bal.",
+      "category": "Arcade",
+      "speed": 0.85,
+      "colors": 4,
+      "duration": 40,
+      "goal": 45,
+      "moves": 24,
+      "window": 0.14,
+      "timed": false,
+      "variant": 0
+    },
+    "description": "Breek alle gekleurde stenen met je bal.",
+    "controls": "Beweeg het plankje met muis, vinger of pijltjes.",
+    "tone": [
+      "#299873",
+      "#173c42",
+      "#81e8bc"
+    ],
+    "icon": "<rect x=\"42\" y=\"43\" width=\"42\" height=\"22\" rx=\"5\"/><rect x=\"94\" y=\"43\" width=\"42\" height=\"22\" rx=\"5\"/><rect x=\"68\" y=\"72\" width=\"44\" height=\"22\" rx=\"5\"/><circle cx=\"119\" cy=\"110\" r=\"9\" fill=\"#fff\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-bricks-2",
+      "name": "Prisma Breker",
+      "mode": "bricks",
+      "help": "Breek alle gekleurde stenen met je bal.",
+      "category": "Arcade",
+      "speed": 1.05,
+      "colors": 4,
+      "duration": 50,
+      "goal": 55,
+      "moves": 22,
+      "window": 0.11,
+      "timed": false,
+      "variant": 1
+    },
+    "description": "Breek alle gekleurde stenen met je bal.",
+    "controls": "Beweeg het plankje met muis, vinger of pijltjes.",
+    "tone": [
+      "#7662f5",
+      "#282554",
+      "#aa92ff"
+    ],
+    "icon": "<rect x=\"42\" y=\"43\" width=\"42\" height=\"22\" rx=\"5\"/><rect x=\"94\" y=\"43\" width=\"42\" height=\"22\" rx=\"5\"/><rect x=\"68\" y=\"72\" width=\"44\" height=\"22\" rx=\"5\"/><circle cx=\"119\" cy=\"110\" r=\"9\" fill=\"#fff\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-bricks-3",
+      "name": "Blok Bal",
+      "mode": "bricks",
+      "help": "Breek alle gekleurde stenen met je bal.",
+      "category": "Arcade",
+      "speed": 1.3,
+      "colors": 5,
+      "duration": 60,
+      "goal": 65,
+      "moves": 20,
+      "window": 0.08,
+      "timed": false,
+      "variant": 2
+    },
+    "description": "Breek alle gekleurde stenen met je bal.",
+    "controls": "Beweeg het plankje met muis, vinger of pijltjes.",
+    "tone": [
+      "#078ba8",
+      "#17374d",
+      "#72e6f4"
+    ],
+    "icon": "<rect x=\"42\" y=\"43\" width=\"42\" height=\"22\" rx=\"5\"/><rect x=\"94\" y=\"43\" width=\"42\" height=\"22\" rx=\"5\"/><rect x=\"68\" y=\"72\" width=\"44\" height=\"22\" rx=\"5\"/><circle cx=\"119\" cy=\"110\" r=\"9\" fill=\"#fff\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-snake-1",
+      "name": "Slang Sprint",
+      "mode": "snake",
+      "help": "Eet stippen en groei zonder tegen jezelf te botsen.",
+      "category": "Arcade",
+      "speed": 0.85,
+      "colors": 4,
+      "duration": 40,
+      "goal": 45,
+      "moves": 24,
+      "window": 0.14,
+      "timed": false,
+      "variant": 0
+    },
+    "description": "Eet stippen en groei zonder tegen jezelf te botsen.",
+    "controls": "Gebruik pijltjestoetsen of de pijlen onder het veld.",
+    "tone": [
+      "#bc558d",
+      "#43244d",
+      "#ff9fc6"
+    ],
+    "icon": "<path d=\"M48 98 Q48 72 77 72 T111 46 L132 46\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"20\" stroke-linecap=\"round\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-snake-2",
+      "name": "Groene Kronkel",
+      "mode": "snake",
+      "help": "Eet stippen en groei zonder tegen jezelf te botsen.",
+      "category": "Arcade",
+      "speed": 1.05,
+      "colors": 4,
+      "duration": 50,
+      "goal": 55,
+      "moves": 22,
+      "window": 0.11,
+      "timed": false,
+      "variant": 1
+    },
+    "description": "Eet stippen en groei zonder tegen jezelf te botsen.",
+    "controls": "Gebruik pijltjestoetsen of de pijlen onder het veld.",
+    "tone": [
+      "#da793b",
+      "#493149",
+      "#ffc480"
+    ],
+    "icon": "<path d=\"M48 98 Q48 72 77 72 T111 46 L132 46\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"20\" stroke-linecap=\"round\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-snake-3",
+      "name": "Pixel Slang",
+      "mode": "snake",
+      "help": "Eet stippen en groei zonder tegen jezelf te botsen.",
+      "category": "Arcade",
+      "speed": 1.3,
+      "colors": 5,
+      "duration": 60,
+      "goal": 65,
+      "moves": 20,
+      "window": 0.08,
+      "timed": false,
+      "variant": 2
+    },
+    "description": "Eet stippen en groei zonder tegen jezelf te botsen.",
+    "controls": "Gebruik pijltjestoetsen of de pijlen onder het veld.",
+    "tone": [
+      "#299873",
+      "#173c42",
+      "#81e8bc"
+    ],
+    "icon": "<path d=\"M48 98 Q48 72 77 72 T111 46 L132 46\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"20\" stroke-linecap=\"round\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-memory-1",
+      "name": "Symbool Duo",
+      "mode": "memory",
+      "help": "Draai kaarten om en vind alle gelijke symbolen.",
+      "category": "Puzzels",
+      "speed": 0.85,
+      "colors": 4,
+      "duration": 40,
+      "goal": 45,
+      "moves": 24,
+      "window": 0.14,
+      "timed": false,
+      "variant": 0
+    },
+    "description": "Draai kaarten om en vind alle gelijke symbolen.",
+    "controls": "Klik of tik op twee kaarten om een paar te zoeken.",
+    "tone": [
+      "#7662f5",
+      "#282554",
+      "#aa92ff"
+    ],
+    "icon": "<rect x=\"49\" y=\"43\" width=\"40\" height=\"66\" rx=\"8\" transform=\"rotate(-12 69 76)\"/><rect x=\"94\" y=\"41\" width=\"39\" height=\"66\" rx=\"8\" transform=\"rotate(12 113 74)\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-memory-2",
+      "name": "Geheugen Kaarten",
+      "mode": "memory",
+      "help": "Draai kaarten om en vind alle gelijke symbolen.",
+      "category": "Puzzels",
+      "speed": 1.05,
+      "colors": 4,
+      "duration": 50,
+      "goal": 55,
+      "moves": 22,
+      "window": 0.11,
+      "timed": false,
+      "variant": 1
+    },
+    "description": "Draai kaarten om en vind alle gelijke symbolen.",
+    "controls": "Klik of tik op twee kaarten om een paar te zoeken.",
+    "tone": [
+      "#078ba8",
+      "#17374d",
+      "#72e6f4"
+    ],
+    "icon": "<rect x=\"49\" y=\"43\" width=\"40\" height=\"66\" rx=\"8\" transform=\"rotate(-12 69 76)\"/><rect x=\"94\" y=\"41\" width=\"39\" height=\"66\" rx=\"8\" transform=\"rotate(12 113 74)\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-memory-3",
+      "name": "Masker Match",
+      "mode": "memory",
+      "help": "Draai kaarten om en vind alle gelijke symbolen.",
+      "category": "Puzzels",
+      "speed": 1.3,
+      "colors": 5,
+      "duration": 60,
+      "goal": 65,
+      "moves": 20,
+      "window": 0.08,
+      "timed": false,
+      "variant": 2
+    },
+    "description": "Draai kaarten om en vind alle gelijke symbolen.",
+    "controls": "Klik of tik op twee kaarten om een paar te zoeken.",
+    "tone": [
+      "#bc558d",
+      "#43244d",
+      "#ff9fc6"
+    ],
+    "icon": "<rect x=\"49\" y=\"43\" width=\"40\" height=\"66\" rx=\"8\" transform=\"rotate(-12 69 76)\"/><rect x=\"94\" y=\"41\" width=\"39\" height=\"66\" rx=\"8\" transform=\"rotate(12 113 74)\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-slide-1",
+      "name": "Schuif Raster",
+      "mode": "slide",
+      "help": "Schuif de tegels naar de juiste volgorde van 1 tot 8.",
+      "category": "Puzzels",
+      "speed": 0.85,
+      "colors": 4,
+      "duration": 40,
+      "goal": 45,
+      "moves": 24,
+      "window": 0.14,
+      "timed": false,
+      "variant": 0
+    },
+    "description": "Schuif de tegels naar de juiste volgorde van 1 tot 8.",
+    "controls": "Tik op een tegel naast het lege vak.",
+    "tone": [
+      "#da793b",
+      "#493149",
+      "#ffc480"
+    ],
+    "icon": "<rect x=\"49\" y=\"42\" width=\"35\" height=\"35\" rx=\"6\"/><rect x=\"94\" y=\"42\" width=\"35\" height=\"35\" rx=\"6\"/><rect x=\"49\" y=\"86\" width=\"35\" height=\"30\" rx=\"6\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-slide-2",
+      "name": "Cijfer Schuif",
+      "mode": "slide",
+      "help": "Schuif de tegels naar de juiste volgorde van 1 tot 8.",
+      "category": "Puzzels",
+      "speed": 1.05,
+      "colors": 4,
+      "duration": 50,
+      "goal": 55,
+      "moves": 22,
+      "window": 0.11,
+      "timed": false,
+      "variant": 1
+    },
+    "description": "Schuif de tegels naar het voorbeeldpatroon.",
+    "controls": "Tik op een tegel naast het lege vak. Volg het voorbeeld boven het raster.",
+    "tone": [
+      "#299873",
+      "#173c42",
+      "#81e8bc"
+    ],
+    "icon": "<rect x=\"49\" y=\"42\" width=\"35\" height=\"35\" rx=\"6\"/><rect x=\"94\" y=\"42\" width=\"35\" height=\"35\" rx=\"6\"/><rect x=\"49\" y=\"86\" width=\"35\" height=\"30\" rx=\"6\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-slide-3",
+      "name": "Tegel Puzzel",
+      "mode": "slide",
+      "help": "Schuif de tegels naar de juiste volgorde van 1 tot 8.",
+      "category": "Puzzels",
+      "speed": 1.3,
+      "colors": 5,
+      "duration": 60,
+      "goal": 65,
+      "moves": 20,
+      "window": 0.08,
+      "timed": false,
+      "variant": 2
+    },
+    "description": "Schuif de tegels naar het voorbeeldpatroon.",
+    "controls": "Tik op een tegel naast het lege vak. Volg het voorbeeld boven het raster.",
+    "tone": [
+      "#7662f5",
+      "#282554",
+      "#aa92ff"
+    ],
+    "icon": "<rect x=\"49\" y=\"42\" width=\"35\" height=\"35\" rx=\"6\"/><rect x=\"94\" y=\"42\" width=\"35\" height=\"35\" rx=\"6\"/><rect x=\"49\" y=\"86\" width=\"35\" height=\"30\" rx=\"6\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-lights-1",
+      "name": "Lamp Logica",
+      "mode": "lights",
+      "help": "Draai alle lampjes uit. Elke tik verandert ook de buren.",
+      "category": "Puzzels",
+      "speed": 0.85,
+      "colors": 4,
+      "duration": 40,
+      "goal": 45,
+      "moves": 24,
+      "window": 0.14,
+      "timed": false,
+      "variant": 0
+    },
+    "description": "Draai alle lampjes uit. Elke tik verandert ook de buren.",
+    "controls": "Tik op een lampje om het en zijn buren om te schakelen.",
+    "tone": [
+      "#078ba8",
+      "#17374d",
+      "#72e6f4"
+    ],
+    "icon": "<path d=\"M72 91 Q45 58 76 41 Q112 25 125 59 Q133 76 109 93 L105 102H77Z\"/><rect x=\"79\" y=\"107\" width=\"25\" height=\"8\" rx=\"4\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-lights-2",
+      "name": "Licht Uit",
+      "mode": "lights",
+      "help": "Draai alle lampjes uit. Elke tik verandert ook de buren.",
+      "category": "Puzzels",
+      "speed": 1.05,
+      "colors": 4,
+      "duration": 50,
+      "goal": 55,
+      "moves": 22,
+      "window": 0.11,
+      "timed": false,
+      "variant": 1
+    },
+    "description": "Schakel lampjes langs diagonale buren uit.",
+    "controls": "Tik op een lampje om het aangegeven patroon om te schakelen.",
+    "tone": [
+      "#bc558d",
+      "#43244d",
+      "#ff9fc6"
+    ],
+    "icon": "<path d=\"M72 91 Q45 58 76 41 Q112 25 125 59 Q133 76 109 93 L105 102H77Z\"/><rect x=\"79\" y=\"107\" width=\"25\" height=\"8\" rx=\"4\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-lights-3",
+      "name": "Schakel Raster",
+      "mode": "lights",
+      "help": "Draai alle lampjes uit. Elke tik verandert ook de buren.",
+      "category": "Puzzels",
+      "speed": 1.3,
+      "colors": 5,
+      "duration": 60,
+      "goal": 65,
+      "moves": 20,
+      "window": 0.08,
+      "timed": false,
+      "variant": 2
+    },
+    "description": "Schakel een hele rij en kolom tegelijk om.",
+    "controls": "Tik op een lampje om het aangegeven patroon om te schakelen.",
+    "tone": [
+      "#da793b",
+      "#493149",
+      "#ffc480"
+    ],
+    "icon": "<path d=\"M72 91 Q45 58 76 41 Q112 25 125 59 Q133 76 109 93 L105 102H77Z\"/><rect x=\"79\" y=\"107\" width=\"25\" height=\"8\" rx=\"4\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-merge-1",
+      "name": "Som Schuif",
+      "mode": "merge",
+      "help": "Schuif gelijke getallen samen en bereik 2048.",
+      "category": "Puzzels",
+      "speed": 0.85,
+      "colors": 4,
+      "duration": 40,
+      "goal": 45,
+      "moves": 24,
+      "window": 0.14,
+      "timed": false,
+      "variant": 0
+    },
+    "description": "Schuif gelijke getallen samen en bereik 2048.",
+    "controls": "Gebruik de pijltjestoetsen of tik op de pijlen.",
+    "tone": [
+      "#299873",
+      "#173c42",
+      "#81e8bc"
+    ],
+    "icon": "<rect x=\"47\" y=\"44\" width=\"40\" height=\"40\" rx=\"8\"/><rect x=\"95\" y=\"44\" width=\"40\" height=\"40\" rx=\"8\"/><rect x=\"70\" y=\"91\" width=\"40\" height=\"29\" rx=\"7\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-merge-2",
+      "name": "Getal Toren",
+      "mode": "merge",
+      "help": "Schuif gelijke getallen samen en bereik 2048.",
+      "category": "Puzzels",
+      "speed": 1.05,
+      "colors": 4,
+      "duration": 50,
+      "goal": 55,
+      "moves": 22,
+      "window": 0.11,
+      "timed": false,
+      "variant": 1
+    },
+    "description": "Schuif gelijke getallen samen en bereik 2048.",
+    "controls": "Gebruik de pijltjestoetsen of tik op de pijlen.",
+    "tone": [
+      "#7662f5",
+      "#282554",
+      "#aa92ff"
+    ],
+    "icon": "<rect x=\"47\" y=\"44\" width=\"40\" height=\"40\" rx=\"8\"/><rect x=\"95\" y=\"44\" width=\"40\" height=\"40\" rx=\"8\"/><rect x=\"70\" y=\"91\" width=\"40\" height=\"29\" rx=\"7\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-merge-3",
+      "name": "Merge Matrix",
+      "mode": "merge",
+      "help": "Schuif gelijke getallen samen en bereik 2048.",
+      "category": "Puzzels",
+      "speed": 1.3,
+      "colors": 5,
+      "duration": 60,
+      "goal": 65,
+      "moves": 20,
+      "window": 0.08,
+      "timed": false,
+      "variant": 2
+    },
+    "description": "Schuif gelijke getallen samen en bereik 2048.",
+    "controls": "Gebruik de pijltjestoetsen of tik op de pijlen.",
+    "tone": [
+      "#078ba8",
+      "#17374d",
+      "#72e6f4"
+    ],
+    "icon": "<rect x=\"47\" y=\"44\" width=\"40\" height=\"40\" rx=\"8\"/><rect x=\"95\" y=\"44\" width=\"40\" height=\"40\" rx=\"8\"/><rect x=\"70\" y=\"91\" width=\"40\" height=\"29\" rx=\"7\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-maze-1",
+      "name": "Doolhof Route",
+      "mode": "maze",
+      "help": "Vind de weg door een steeds nieuw doolhof.",
+      "category": "Puzzels",
+      "speed": 0.85,
+      "colors": 4,
+      "duration": 40,
+      "goal": 45,
+      "moves": 24,
+      "window": 0.14,
+      "timed": false,
+      "variant": 0
+    },
+    "description": "Vind de weg door een steeds nieuw doolhof.",
+    "controls": "Gebruik de pijltjestoetsen of tik op de pijlen.",
+    "tone": [
+      "#bc558d",
+      "#43244d",
+      "#ff9fc6"
+    ],
+    "icon": "<path d=\"M48 108V43H132V108H76V66H109V90\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linejoin=\"round\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-maze-2",
+      "name": "Labyrint Loper",
+      "mode": "maze",
+      "help": "Vind de weg door een steeds nieuw doolhof.",
+      "category": "Puzzels",
+      "speed": 1.05,
+      "colors": 4,
+      "duration": 50,
+      "goal": 55,
+      "moves": 22,
+      "window": 0.11,
+      "timed": false,
+      "variant": 1
+    },
+    "description": "Vind de weg door een steeds nieuw doolhof.",
+    "controls": "Gebruik de pijltjestoetsen of tik op de pijlen.",
+    "tone": [
+      "#da793b",
+      "#493149",
+      "#ffc480"
+    ],
+    "icon": "<path d=\"M48 108V43H132V108H76V66H109V90\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linejoin=\"round\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-maze-3",
+      "name": "Pad Speurder",
+      "mode": "maze",
+      "help": "Vind de weg door een steeds nieuw doolhof.",
+      "category": "Puzzels",
+      "speed": 1.3,
+      "colors": 5,
+      "duration": 60,
+      "goal": 65,
+      "moves": 20,
+      "window": 0.08,
+      "timed": false,
+      "variant": 2
+    },
+    "description": "Vind de weg door een steeds nieuw doolhof.",
+    "controls": "Gebruik de pijltjestoetsen of tik op de pijlen.",
+    "tone": [
+      "#299873",
+      "#173c42",
+      "#81e8bc"
+    ],
+    "icon": "<path d=\"M48 108V43H132V108H76V66H109V90\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linejoin=\"round\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-flood-1",
+      "name": "Kleur Golf",
+      "mode": "flood",
+      "help": "Maak het hele bord één kleur binnen het aantal zetten.",
+      "category": "Kleuren",
+      "speed": 0.85,
+      "colors": 4,
+      "duration": 40,
+      "goal": 45,
+      "moves": 24,
+      "window": 0.14,
+      "timed": false,
+      "variant": 0
+    },
+    "description": "Maak het hele bord één kleur binnen het aantal zetten.",
+    "controls": "Kies onder het bord een kleur om je gebied uit te breiden.",
+    "tone": [
+      "#7662f5",
+      "#282554",
+      "#aa92ff"
+    ],
+    "icon": "<path d=\"M44 59 Q60 44 77 59 T110 59 T141 59 M44 82 Q60 67 77 82 T110 82 T141 82 M44 105 Q60 90 77 105 T110 105 T141 105\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" stroke-linecap=\"round\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-flood-2",
+      "name": "Prisma Vloed",
+      "mode": "flood",
+      "help": "Maak het hele bord één kleur binnen het aantal zetten.",
+      "category": "Kleuren",
+      "speed": 1.05,
+      "colors": 4,
+      "duration": 50,
+      "goal": 55,
+      "moves": 22,
+      "window": 0.11,
+      "timed": false,
+      "variant": 1
+    },
+    "description": "Maak het hele bord één kleur binnen het aantal zetten.",
+    "controls": "Kies onder het bord een kleur om je gebied uit te breiden.",
+    "tone": [
+      "#078ba8",
+      "#17374d",
+      "#72e6f4"
+    ],
+    "icon": "<path d=\"M44 59 Q60 44 77 59 T110 59 T141 59 M44 82 Q60 67 77 82 T110 82 T141 82 M44 105 Q60 90 77 105 T110 105 T141 105\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" stroke-linecap=\"round\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-flood-3",
+      "name": "Palet Groei",
+      "mode": "flood",
+      "help": "Maak het hele bord één kleur binnen het aantal zetten.",
+      "category": "Kleuren",
+      "speed": 1.3,
+      "colors": 5,
+      "duration": 60,
+      "goal": 65,
+      "moves": 20,
+      "window": 0.08,
+      "timed": false,
+      "variant": 2
+    },
+    "description": "Maak het hele bord één kleur binnen het aantal zetten.",
+    "controls": "Kies onder het bord een kleur om je gebied uit te breiden.",
+    "tone": [
+      "#bc558d",
+      "#43244d",
+      "#ff9fc6"
+    ],
+    "icon": "<path d=\"M44 59 Q60 44 77 59 T110 59 T141 59 M44 82 Q60 67 77 82 T110 82 T141 82 M44 105 Q60 90 77 105 T110 105 T141 105\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" stroke-linecap=\"round\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-sort-1",
+      "name": "Kleur Buizen",
+      "mode": "sort",
+      "help": "Sorteer de kleuren zodat elke buis één kleur bevat.",
+      "category": "Kleuren",
+      "speed": 0.85,
+      "colors": 3,
+      "duration": 40,
+      "goal": 45,
+      "moves": 24,
+      "window": 0.14,
+      "timed": false,
+      "variant": 0
+    },
+    "description": "Sorteer de kleuren zodat elke buis één kleur bevat.",
+    "controls": "Tik eerst op een buis en dan op de bestemming.",
+    "tone": [
+      "#da793b",
+      "#493149",
+      "#ffc480"
+    ],
+    "icon": "<rect x=\"48\" y=\"42\" width=\"23\" height=\"71\" rx=\"10\"/><rect x=\"79\" y=\"42\" width=\"23\" height=\"71\" rx=\"10\" fill=\"#5ed9c1\"/><rect x=\"110\" y=\"42\" width=\"23\" height=\"71\" rx=\"10\" fill=\"#ffb965\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-sort-2",
+      "name": "Palet Sorteerder",
+      "mode": "sort",
+      "help": "Sorteer de kleuren zodat elke buis één kleur bevat.",
+      "category": "Kleuren",
+      "speed": 1.05,
+      "colors": 4,
+      "duration": 50,
+      "goal": 55,
+      "moves": 22,
+      "window": 0.11,
+      "timed": false,
+      "variant": 1
+    },
+    "description": "Sorteer de kleuren zodat elke buis één kleur bevat.",
+    "controls": "Tik eerst op een buis en dan op de bestemming.",
+    "tone": [
+      "#299873",
+      "#173c42",
+      "#81e8bc"
+    ],
+    "icon": "<rect x=\"48\" y=\"42\" width=\"23\" height=\"71\" rx=\"10\"/><rect x=\"79\" y=\"42\" width=\"23\" height=\"71\" rx=\"10\" fill=\"#5ed9c1\"/><rect x=\"110\" y=\"42\" width=\"23\" height=\"71\" rx=\"10\" fill=\"#ffb965\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-sort-3",
+      "name": "Tint Stapels",
+      "mode": "sort",
+      "help": "Sorteer de kleuren zodat elke buis één kleur bevat.",
+      "category": "Kleuren",
+      "speed": 1.3,
+      "colors": 5,
+      "duration": 60,
+      "goal": 65,
+      "moves": 20,
+      "window": 0.08,
+      "timed": false,
+      "variant": 2
+    },
+    "description": "Sorteer de kleuren zodat elke buis één kleur bevat.",
+    "controls": "Tik eerst op een buis en dan op de bestemming.",
+    "tone": [
+      "#7662f5",
+      "#282554",
+      "#aa92ff"
+    ],
+    "icon": "<rect x=\"48\" y=\"42\" width=\"23\" height=\"71\" rx=\"10\"/><rect x=\"79\" y=\"42\" width=\"23\" height=\"71\" rx=\"10\" fill=\"#5ed9c1\"/><rect x=\"110\" y=\"42\" width=\"23\" height=\"71\" rx=\"10\" fill=\"#ffb965\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-pattern-1",
+      "name": "Patroon Puls",
+      "mode": "pattern",
+      "help": "Onthoud de volgorde van de vier vlakken en speel die na.",
+      "category": "Behendigheid",
+      "speed": 0.85,
+      "colors": 4,
+      "duration": 40,
+      "goal": 45,
+      "moves": 24,
+      "window": 0.14,
+      "timed": false,
+      "variant": 0
+    },
+    "description": "Onthoud de volgorde van de vier vlakken en speel die na.",
+    "controls": "Bekijk het patroon en tik de vlakken in dezelfde volgorde.",
+    "tone": [
+      "#078ba8",
+      "#17374d",
+      "#72e6f4"
+    ],
+    "icon": "<path d=\"m91 34 10 27 29 3-23 19 7 28-23-16-24 16 7-28-23-19 29-3Z\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-pattern-2",
+      "name": "Volg Licht",
+      "mode": "pattern",
+      "help": "Onthoud de volgorde van de vier vlakken en speel die na.",
+      "category": "Behendigheid",
+      "speed": 1.05,
+      "colors": 4,
+      "duration": 50,
+      "goal": 55,
+      "moves": 22,
+      "window": 0.11,
+      "timed": false,
+      "variant": 1
+    },
+    "description": "Onthoud de volgorde van de vier vlakken en speel die na.",
+    "controls": "Bekijk het patroon en tik de vlakken in dezelfde volgorde.",
+    "tone": [
+      "#bc558d",
+      "#43244d",
+      "#ff9fc6"
+    ],
+    "icon": "<path d=\"m91 34 10 27 29 3-23 19 7 28-23-16-24 16 7-28-23-19 29-3Z\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-pattern-3",
+      "name": "Ritme Geheugen",
+      "mode": "pattern",
+      "help": "Onthoud de volgorde van de vier vlakken en speel die na.",
+      "category": "Behendigheid",
+      "speed": 1.3,
+      "colors": 5,
+      "duration": 60,
+      "goal": 65,
+      "moves": 20,
+      "window": 0.08,
+      "timed": false,
+      "variant": 2
+    },
+    "description": "Onthoud de volgorde van de vier vlakken en speel die na.",
+    "controls": "Bekijk het patroon en tik de vlakken in dezelfde volgorde.",
+    "tone": [
+      "#da793b",
+      "#493149",
+      "#ffc480"
+    ],
+    "icon": "<path d=\"m91 34 10 27 29 3-23 19 7 28-23-16-24 16 7-28-23-19 29-3Z\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-timing-1",
+      "name": "Timing Treffer",
+      "mode": "timing",
+      "help": "Stop de bewegende balk in het groene gebied.",
+      "category": "Sport",
+      "speed": 0.85,
+      "colors": 4,
+      "duration": 40,
+      "goal": 45,
+      "moves": 24,
+      "window": 0.14,
+      "timed": false,
+      "variant": 0
+    },
+    "description": "Stop de bewegende balk in het groene gebied.",
+    "controls": "Tik op het veld of druk op spatie wanneer de balk groen raakt.",
+    "tone": [
+      "#299873",
+      "#173c42",
+      "#81e8bc"
+    ],
+    "icon": "<circle cx=\"90\" cy=\"75\" r=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"8\"/><path d=\"M90 50V75L111 85\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"7\" stroke-linecap=\"round\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-timing-2",
+      "name": "Groen Moment",
+      "mode": "timing",
+      "help": "Stop de bewegende balk in het groene gebied.",
+      "category": "Sport",
+      "speed": 1.05,
+      "colors": 4,
+      "duration": 50,
+      "goal": 55,
+      "moves": 22,
+      "window": 0.11,
+      "timed": false,
+      "variant": 1
+    },
+    "description": "Stop de bewegende balk in het groene gebied.",
+    "controls": "Tik op het veld of druk op spatie wanneer de balk groen raakt.",
+    "tone": [
+      "#7662f5",
+      "#282554",
+      "#aa92ff"
+    ],
+    "icon": "<circle cx=\"90\" cy=\"75\" r=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"8\"/><path d=\"M90 50V75L111 85\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"7\" stroke-linecap=\"round\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-timing-3",
+      "name": "Precisie Balk",
+      "mode": "timing",
+      "help": "Stop de bewegende balk in het groene gebied.",
+      "category": "Sport",
+      "speed": 1.3,
+      "colors": 5,
+      "duration": 60,
+      "goal": 65,
+      "moves": 20,
+      "window": 0.08,
+      "timed": false,
+      "variant": 2
+    },
+    "description": "Stop de bewegende balk in het groene gebied.",
+    "controls": "Tik op het veld of druk op spatie wanneer de balk groen raakt.",
+    "tone": [
+      "#078ba8",
+      "#17374d",
+      "#72e6f4"
+    ],
+    "icon": "<circle cx=\"90\" cy=\"75\" r=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"8\"/><path d=\"M90 50V75L111 85\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"7\" stroke-linecap=\"round\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-color-1",
+      "name": "Tint Keuze",
+      "mode": "color",
+      "help": "Kies steeds de kleur die overeenkomt met de grote stip.",
+      "category": "Kleuren",
+      "speed": 0.85,
+      "colors": 3,
+      "duration": 40,
+      "goal": 45,
+      "moves": 24,
+      "window": 0.14,
+      "timed": false,
+      "variant": 0
+    },
+    "description": "Kies steeds de kleur die overeenkomt met de grote stip.",
+    "controls": "Tik op het juiste kleurvlak onder de stip.",
+    "tone": [
+      "#bc558d",
+      "#43244d",
+      "#ff9fc6"
+    ],
+    "icon": "<circle cx=\"72\" cy=\"64\" r=\"23\"/><circle cx=\"108\" cy=\"64\" r=\"23\" fill=\"#ffbd62\"/><circle cx=\"90\" cy=\"95\" r=\"23\" fill=\"#58d8b8\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-color-2",
+      "name": "Kleur Flits",
+      "mode": "color",
+      "help": "Kies steeds de kleur die overeenkomt met de grote stip.",
+      "category": "Kleuren",
+      "speed": 1.05,
+      "colors": 4,
+      "duration": 50,
+      "goal": 55,
+      "moves": 22,
+      "window": 0.11,
+      "timed": false,
+      "variant": 1
+    },
+    "description": "Kies steeds de kleur die overeenkomt met de grote stip.",
+    "controls": "Tik op het juiste kleurvlak onder de stip.",
+    "tone": [
+      "#da793b",
+      "#493149",
+      "#ffc480"
+    ],
+    "icon": "<circle cx=\"72\" cy=\"64\" r=\"23\"/><circle cx=\"108\" cy=\"64\" r=\"23\" fill=\"#ffbd62\"/><circle cx=\"90\" cy=\"95\" r=\"23\" fill=\"#58d8b8\"/>"
+  },
+  {
+    "config": {
+      "id": "arc-color-3",
+      "name": "Palet Tempo",
+      "mode": "color",
+      "help": "Kies steeds de kleur die overeenkomt met de grote stip.",
+      "category": "Kleuren",
+      "speed": 1.3,
+      "colors": 6,
+      "duration": 60,
+      "goal": 65,
+      "moves": 20,
+      "window": 0.08,
+      "timed": false,
+      "variant": 2
+    },
+    "description": "Kies steeds de kleur die overeenkomt met de grote stip.",
+    "controls": "Tik op het juiste kleurvlak onder de stip.",
+    "tone": [
+      "#299873",
+      "#173c42",
+      "#81e8bc"
+    ],
+    "icon": "<circle cx=\"72\" cy=\"64\" r=\"23\"/><circle cx=\"108\" cy=\"64\" r=\"23\" fill=\"#ffbd62\"/><circle cx=\"90\" cy=\"95\" r=\"23\" fill=\"#58d8b8\"/>"
+  }
+]
